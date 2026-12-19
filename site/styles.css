@@ -3385,7 +3385,15 @@ body.case-split.theme-prowler .nav-wrap { background: rgba(28, 28, 28, 0.8); }
 .bento__about .about-copy { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .bento__about .about-tagline { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.3; color: var(--color-text); max-width: 40ch; }
 .bento__about .about-support { margin: 0; font-family: 'Red Hat Display', sans-serif; font-size: 16px; line-height: 1.45; color: var(--color-desc); max-width: 46ch; }
-.bento__about .about-chips { margin-top: auto; gap: 6px; }
+/* One row only: if the pills don't fit the tile width, the ones that would wrap are
+   hidden whole instead of being cut in half. Padding/negative margin leave room
+   for the hover lift and shadow. */
+.bento__about .about-chips {
+  margin: auto -6px -10px; padding: 6px 6px 10px;
+  gap: 6px 6px; row-gap: 16px;
+  max-height: 56px; overflow: hidden;
+}
+.bento__about .about-chip { padding: 8px 14px; }
 @media (max-width: 900px) {
   .bento__about .about-icon { width: 48px; height: 48px; }
   .bento__about .about-support { font-size: 15px; }
@@ -3520,3 +3528,6 @@ body.case-split.theme-prowler .nav-wrap { --nav-solid: #1C1C1C; --nav-ink: #F4F4
   pointer-events: none;
   transition: background-color 700ms var(--ease);
 }
+
+/* BCBSA ships as the full lockup (two emblems + wordmark), so its tile is wider than the square ones */
+.exp-logo--bcbsa { width: 56px; height: 56px; padding: 4px; box-sizing: border-box; background: #fff; border-radius: 12px; }
